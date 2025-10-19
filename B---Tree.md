@@ -75,7 +75,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 | Búsqueda por rango     | `O(log_M N + T)`     | ≈ altura + `O(#hojas leídas)`                        |
 | Eliminación            | `O(log_M N)`         | ≈ altura; + I/O por rotación/fusión                  |
 | ScanAll (`getAllRecords`) | `O(N)`            | ≈ `#hojas` (una pasada por hojas; +altura inicial)   |
-| ClearAll (`clear_all`) | `O(1)` (truncate) / `O(P)` si cuenta antes | `O(1)` (borrado) / `O(P)` si recorre páginas para conteo |
+| ClearAll (`clear_all`) |  `O(P)` si cuenta antes | `O(P)` si recorre páginas para conteo |
 
 
 - **Altura**: `O(log_M N)` por alto fan-out.
