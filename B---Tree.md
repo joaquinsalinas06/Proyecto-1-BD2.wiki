@@ -1,6 +1,7 @@
-### B+ Tree (Clustered / Índice Primario)
+## 🌳 B+ Tree (Clustered / Índice Primario)
 
-Estructura arbolada balanceada de alto fan-out (`M` hijos por nodo interno). En **esta implementación**:
+Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implementación**:
+
 - Cada **página** almacena hasta `K = M - 1` **keys** ordenadas.
 - Las **hojas** guardan `DynamicRecord` 1:1 con las keys y están **encadenadas** via `next_page` (rangos eficientes).
 - Los **internos** mantienen **claves separadoras** y punteros `children[0..count]`.
@@ -66,12 +67,15 @@ Estructura arbolada balanceada de alto fan-out (`M` hijos por nodo interno). En 
 
 #### ⏱️ Análisis de Complejidad
 
-| Operación              | Tiempo (claves)  | I/O (páginas)                               |
-|------------------------|------------------|---------------------------------------------|
-| Inserción              | `O(log_M N)`     | ≈ altura; + I/O si hay splits               |
-| Búsqueda               | `O(log_M N)`     | ≈ altura                                    |
-| Búsqueda por rango     | `O(log_M N + T)` | ≈ altura + `O(#hojas leídas)`               |
-| Eliminación            | `O(log_M N)`     | ≈ altura; + I/O por rotación/fusión         |
+| Operación              | Tiempo (claves)      | I/O (páginas)                                        |
+|------------------------|----------------------|------------------------------------------------------|
+| Inserción              | `O(log_M N)`         | ≈ altura; + I/O si hay splits                        |
+| Búsqueda               | `O(log_M N)`         | ≈ altura                                             |
+| Búsqueda por rango     | `O(log_M N + T)`     | ≈ altura + `O(#hojas leídas)`                        |
+| Eliminación            | `O(log_M N)`         | ≈ altura; + I/O por rotación/fusión                  |
+| ScanAll (`getAllRecords`) | `O(N)`            | ≈ `#hojas` (una pasada por hojas; +altura inicial)   |
+| ClearAll (`clear_all`) | `O(1)` (truncate) / `O(P)` si cuenta antes | `O(1)` (borrado) / `O(P)` si recorre páginas para conteo |
+
 
 - **Altura**: `O(log_M N)` por alto fan-out.
 - **Rangos** eficientes por el encadenado `next_page`.
