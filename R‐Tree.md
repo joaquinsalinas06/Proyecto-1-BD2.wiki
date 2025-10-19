@@ -4,7 +4,12 @@ Algunas consideraciones a tener en cuenta son:
 - `leaf_capacity`: Número máximo de entradas por nodo hoja (por defecto 50)
 - `fill_factor`: Factor de llenado de nodos (0.7 = 70%)
 - `dimension`: Dimensionalidad del espacio (por defecto 2)
-#### Algoritmo de Inserción
+
+
+## ↘️ Algoritmo de Inserción
+
+---
+
 La inserción en R-Tree se realiza mediante la biblioteca `rtree`:
 
 **Proceso:**
@@ -15,7 +20,7 @@ La inserción en R-Tree se realiza mediante la biblioteca `rtree`:
 5. Se inserta en el índice usando `rtree_index.insert(pk, mbr, obj=point)`
 6. Se incrementa el contador de registros
 
-## 🔎🌎 Algoritmo de Búsqueda Espacial
+## 🌎 Algoritmo de Búsqueda Espacial
 
 ---
 
