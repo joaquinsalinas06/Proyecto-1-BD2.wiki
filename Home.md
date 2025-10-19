@@ -10,8 +10,17 @@ En este proyecto, exploramos cómo organizar e indexar de manera eficiente grand
 
 ---
 
-[Introducción]()
-[Técnicas de Indexación]()
-[Parser SQL]()
-[Resultados Experimentales]()
-[Pruebas de Uso]()
+- [Introducción]()
+
+- Técnicas de Indexación
+  - [Sequential File]()
+  - [Indexed Sequential Access Method (ISAM)]()
+  - [Extendible Hashing]()
+  - [B+ Tree]()
+  - [R-Tree (Datos Espaciales)]()
+
+- [Parser SQL]()
+
+- [Resultados Experimentales]()
+
+- [Pruebas de Uso]()
