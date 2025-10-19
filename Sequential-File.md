@@ -1,6 +1,9 @@
 Es una de las primeras estructuras vistas en el curso. Esta técnica mantiene los registros ordenados por una clave específica en un archivo principal, utilizando un archivo auxiliar para las inserciones nuevas. Se ha optimizado las búsquedas manteniendo unn orden claro y usando búsqueda binaria.
 
-#### Algoritmo de Inserción
+## ↘️ Algoritmo de Inserción
+
+---
+
 **Proceso:**
 1. Se valida que el registro contenga la columna de indexación
 2. El registro se inserta en el **archivo auxiliar** (`aux_file`)
@@ -14,7 +17,10 @@ Es una de las primeras estructuras vistas en el curso. Esta técnica mantiene lo
 
 Con este procedimiento tenemos inserciones rápidas en O(1) al escribir en el archivo auxiliar. 
 
-#### Algoritmo de Búsqueda
+## 🔎 Algoritmo de Búsqueda
+
+---
+
 La búsqueda de un registro por clave utiliza búsqueda binaria en el archivo principal y búsqueda lineal en el auxiliar:
 
 **Proceso:**
@@ -30,7 +36,10 @@ La búsqueda de un registro por clave utiliza búsqueda binaria en el archivo pr
 Para el manejo de duplicados, el algoritmo propuesto busca hacia adelante y atrás desde la posición encontrada para obtener todos los registros con la misma clave y de esta forma asegurar que se retornen todos los resultados.
 
 
-#### Algoritmo de Búsqueda por Rango
+## ➡️ Algoritmo de Búsqueda por Rango
+
+---
+
 Aprovechando que el archivo principal está ordenado, se puede realizar una búsqueda eficiente por rango.
 
 **Proceso:**
@@ -44,7 +53,10 @@ Aprovechando que el archivo principal está ordenado, se puede realizar una bús
 4. **Extracción de registros:** Se recorren secuencialmente las posiciones entre `start_pos` y `end_pos`
 5. **Filtrado en archivo auxiliar:** Se realiza búsqueda lineal aplicando las condiciones del rango
 
-#### Algoritmo de Eliminación
+## 🗑️ Algoritmo de Eliminación
+
+---
+
 La eliminación física remueve registros tanto del archivo principal como del auxiliar:
 
 **Proceso:**
@@ -57,7 +69,9 @@ La eliminación física remueve registros tanto del archivo principal como del a
 
 Esta implementación realiza eliminación física (reescritura), no eliminación lógica (marcado). Esto garantiza recuperación de espacio pero tiene mayor costo computacional.
 
-#### Análisis de Complejidad
+## ⌛️ Análisis de Complejidad
+---
+
 | Operación | Mejor Caso | Caso Promedio | Peor Caso | Observaciones |
 |-----------|------------|---------------|-----------|---------------|
 | **Inserción** | O(1) | O(1) | O(n log n) | O(1) cuando no hay reconstrucción. O(n log n) durante reconstrucción (sorting). |
