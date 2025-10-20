@@ -5,5 +5,5 @@
 | Sequential File | | | | |
 | ISAM | | | | |
 | Extendible Hash | | | | N/A |
-| B+ Tree (Unclustered) | `O(log_M N)`  | `O(log_M N)` | `O(log_M N)` | `O(log_M N + T)` |
+| B+ Tree (Clustered) | `O(log_M N)`  | `O(log_M N)` | `O(log_M N)` | `O(log_M N + T)` |
 | R-Tree | | | | |
