@@ -84,50 +84,53 @@ ConstruirIndice(registros):
 La inserción en ISAM permite agregar nuevos registros manteniendo el orden lógico del archivo sin necesidad de reorganizar las páginas existentes. Para conservar la eficiencia del índice, se emplea una política de manejo de desbordamiento mediante páginas encadenadas.
 
 Pasos principales:
+# Proceso de Búsqueda en Índices ISAM
 
-1. Inicio de la búsqueda
+Este documento describe de forma clara y organizada las etapas del proceso de búsqueda en un sistema de indexación ISAM (Indexed Sequential Access Method).
 
-Se toma la clave objetivo (key) que se desea localizar.
+---
 
-La búsqueda comienza desde el nodo raíz del árbol de índices.
+## 1. Inicio de la búsqueda
+- Se toma la clave objetivo (*key*) que se desea localizar.
+- La búsqueda comienza desde el nodo **raíz** del árbol de índices.
 
-2. Navegación por el árbol de índices
+---
 
-Se compara la clave buscada con las claves del nodo actual.
+## 2. Navegación por el árbol de índices
+- Se compara la clave buscada con las claves almacenadas en el nodo actual.
+- Se utiliza **búsqueda binaria** para determinar qué puntero seguir hacia el nodo hijo correspondiente.
+- Este proceso se repite **nivel por nivel** hasta llegar a un **nodo hoja**.
+- Si no existe una ruta válida en el índice, se concluye que **la clave no está registrada**.
 
-Mediante búsqueda binaria se decide qué puntero seguir hacia el nodo hijo correspondiente.
+---
 
-Se repite este proceso nivel por nivel hasta llegar a un nodo hoja.
+## 3. Acceso a la página de datos
+- Cada nodo hoja contiene un **puntero** hacia una página de datos en el archivo.
+- Se accede a esta página para analizar los registros asociados al **rango de claves** que cubre dicho nodo.
 
-Si no se encuentra una ruta válida en el índice, se concluye que la clave no está registrada.
+---
 
-3. Acceso a la página de datos
+## 4. Búsqueda dentro de la página
+- Los registros en la página están **ordenados por clave**.
+- Se realiza una **búsqueda binaria** para localizar coincidencias exactas.
+- Se recopilan todos los registros que coincidan con la clave solicitada.
 
-Cada nodo hoja contiene un puntero hacia una página de datos en el archivo.
+---
 
-Se accede a esta página para analizar los registros asociados al rango de claves.
+## 5. Revisión de páginas de desbordamiento (*overflow*)
+- Si la página de datos alcanza su capacidad máxima, los registros adicionales se almacenan en **páginas de desbordamiento**.
+- Se verifica si existe un enlace hacia una página *overflow*.
+- En caso afirmativo, se recorren también estas páginas para buscar **más coincidencias**.
 
-4. Búsqueda dentro de la página
+---
 
-Los registros en la página están ordenados por clave.
+## 6. Construcción del resultado
+- Se combinan los registros encontrados en la **página principal** y las **páginas de desbordamiento**.
+- El algoritmo finaliza retornando **todas las coincidencias** encontradas para la clave buscada.
 
-Se realiza una búsqueda binaria para localizar coincidencias exactas con la clave solicitada.
+---
 
-Se recopilan todos los registros que coinciden con la clave.
 
-5. Revisión de páginas de desbordamiento (overflow)
-
-Si la página de datos alcanzó su capacidad máxima, los registros adicionales se almacenan en páginas de desbordamiento.
-
-Se verifica si existe un enlace hacia una página overflow.
-
-Si existe, se revisan también esas páginas para buscar más coincidencias.
-
-6. Construcción del resultado
-
-Se combinan los registros obtenidos en la página principal y las páginas de desbordamiento.
-
-El algoritmo finaliza retornando todas las coincidencias encontradas.
 
 Pseudocódigo:
 
