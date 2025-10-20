@@ -14,7 +14,7 @@ En este proyecto, exploramos cómo organizar e indexar de manera eficiente grand
 
 - [Técnicas de Indexación]()
   - [Sequential File]()
-  - [ISAM (Indexed Sequential Access Method) ] 
+  - [ISAM (Indexed Sequential Access Method) ]() 
   - [Extendible Hashing]()
   - [B+ Tree]()
   - [R-Tree (Datos Espaciales)]()
