@@ -202,10 +202,12 @@ En este caso, podemos ver como el numero de operaciones en disco es mucho más a
 ##### Consulta tipo "In"
 <img width="900" height="550" alt="comparativa_spatial_in" src="https://github.com/user-attachments/assets/bdca7aac-3bb4-4076-8848-352209322841" />
 
-Esta consulta tiene su espacio aparte, dado que trabajamos con RTree como un indice secundario, este guarda las referencias en el indice primario como las primary key, en este caso, con 
+Esta consulta tiene su espacio aparte, dado que trabajamos con RTree como un indice secundario, este guarda las referencias en el indice primario como las primary key, en este caso, dependiendo del comportamiento de los datos, es que el valor del radio influye en cuantos trae de vuelta. Dentro de este contexto, el radio representa la distancia de un punto y cuantos Airbnb's puede encontrar en dicha zona. En ciertas zonas centricas o ciudades, es evidente que la cantidad de puntos recuperados es muy grande, por lo que se requieren realizar muchas consultas en el indice primario, y buscamos que sea el más eficiente posible.
 
 ##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/80d07d37-f2c2-4664-97e3-723f62ed4777" />
+
+En este caso, podemos observar como el caso de Sequential es inmensamente más grande que ISAM o B+ Tree, esto es evidente, dado que en insersiones o eliminaciones dependemos de hacer reconstructs, dependemos mucho de realizar escrituras de vuelta, por lo que Sequential a pesar de poder presentar alguna ventaja en cuanto otros tipos de indexación, su mantenibilidad resulta altamente costosa, lo cual resulta inutil en casos reales. Por otro lado ISAM y B+ Tree tienen un comportamiento similar, lo cual es logico dado a la idea de guardar referencias e ir distribuyendose en forma de llaves, no tentiendo una interaccion directa. 
 
 #### Airbnb
 
