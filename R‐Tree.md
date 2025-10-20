@@ -6,7 +6,7 @@ Algunas consideraciones a tener en cuenta son:
 - `dimension`: Dimensionalidad del espacio (por defecto 2)
 
 
-## ↘️ Algoritmo de Inserción
+## Algoritmo de Inserción
 
 ---
 
@@ -20,7 +20,7 @@ La inserción en R-Tree se realiza mediante la biblioteca `rtree`:
 5. Se inserta en el índice usando `rtree_index.insert(pk, mbr, obj=point)`
 6. Se incrementa el contador de registros
 
-## 🌎 Algoritmo de Búsqueda Espacial
+## Algoritmo de Búsqueda Espacial
 
 ---
 
@@ -35,7 +35,7 @@ La búsqueda exacta de un punto utiliza búsqueda por intersección con toleranc
 
 Se usa una tolerancia pequeña (1e-9) para manejar imprecisiones de floats en las comparaciones.
 
-## 🎒 Algoritmo de K-NN
+## Algoritmo de K-NN
 
 ---
 
@@ -52,7 +52,7 @@ Este enfoque tiene varias ventajas:
 - No necesita conocer el radio de búsqueda de antemano
 - Aprovecha la localidad espacial del R-Tree para podar ramas lejanas
 
-## ⌛️ Análisis de Complejidad
+## Análisis de Complejidad
 
 ---
 
