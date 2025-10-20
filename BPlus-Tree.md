@@ -1,4 +1,4 @@
-## 🌳 B+ Tree (Clustered / Índice Primario)
+##  B+ Tree (Clustered / Índice Primario)
 
 Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implementación**:
 
@@ -9,7 +9,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 
 ---
 
-## ↘️ Algoritmo de Inserción (`add` + `_insert`)
+## Algoritmo de Inserción (`add` + `_insert`)
 
 **Proceso:**
 1. **Construcción del registro** con `DynamicRecord(table_schema, **record)`.
@@ -30,7 +30,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 
 ---
 
-## 🔎 Algoritmo de Búsqueda (`search`)
+##  Algoritmo de Búsqueda (`search`)
 **Proceso:**
 1. Si `root_page < 0` ⇒ `[]`.
 2. **Descenso** por internos con `_lower_bound` hasta hoja.
@@ -40,7 +40,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 
 ---
 
-## ➡️ Algoritmo de Búsqueda por Rango (`rangeSearch`)
+##  Algoritmo de Búsqueda por Rango (`rangeSearch`)
 **Proceso:**
 1. Normalizar límites (`lo ≤ hi`).
 2. **Bajar** a la hoja que contendría `lo` usando `_lower_bound` en cada nivel.
@@ -50,7 +50,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 
 ---
 
-## 🗑️ Algoritmo de Eliminación (`remove` + `_remove`)
+##  Algoritmo de Eliminación (`remove` + `_remove`)
 **Proceso:**
 1. **Descenso** recursivo hasta la hoja objetivo.
 2. En **hoja**:
@@ -66,7 +66,7 @@ Estructura arbolada balanceada (`M` hijos por nodo interno). En **esta implement
 
 ---
 
-## ⏱️ Análisis de Complejidad
+##  Análisis de Complejidad
 
 | Operación              | Tiempo (claves)      | I/O (páginas)                                        |
 |------------------------|----------------------|------------------------------------------------------|
