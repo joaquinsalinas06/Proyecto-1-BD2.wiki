@@ -102,8 +102,7 @@
 <img width="1000" height="450" alt="tabla2" src="https://github.com/user-attachments/assets/caf8082a-aba7-4c36-95c6-7df2eba0597d" />
 <img width="1000" height="450" alt="tabla3" src="https://github.com/user-attachments/assets/03c36c2d-355f-4b32-9f71-89ea99c2042a" />
 <img width="1000" height="450" alt="tabla4" src="https://github.com/user-attachments/assets/8e742cdc-363a-4bde-8aed-928e85c248f3" />
-
-
+<img width="1000" height="450" alt="tabla5" src="https://github.com/user-attachments/assets/006603c2-890f-4d80-b369-e2134fdc316d" />
 
 
 
