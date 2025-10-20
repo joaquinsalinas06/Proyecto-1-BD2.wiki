@@ -85,11 +85,49 @@ La inserción en ISAM permite agregar nuevos registros manteniendo el orden lóg
 
 Pasos principales:
 
-1. Localizar la hoja adecuada mediante navegación en el índice.
-2. Leer la página de datos correspondiente.
-3. Insertar ordenadamente si la página tiene espacio disponible.
-4. Utilizar una página de desbordamiento si la página está completa.
-5. Actualizar los metadatos del índice.
+1. Inicio de la búsqueda
+
+Se toma la clave objetivo (key) que se desea localizar.
+
+La búsqueda comienza desde el nodo raíz del árbol de índices.
+
+2. Navegación por el árbol de índices
+
+Se compara la clave buscada con las claves del nodo actual.
+
+Mediante búsqueda binaria se decide qué puntero seguir hacia el nodo hijo correspondiente.
+
+Se repite este proceso nivel por nivel hasta llegar a un nodo hoja.
+
+Si no se encuentra una ruta válida en el índice, se concluye que la clave no está registrada.
+
+3. Acceso a la página de datos
+
+Cada nodo hoja contiene un puntero hacia una página de datos en el archivo.
+
+Se accede a esta página para analizar los registros asociados al rango de claves.
+
+4. Búsqueda dentro de la página
+
+Los registros en la página están ordenados por clave.
+
+Se realiza una búsqueda binaria para localizar coincidencias exactas con la clave solicitada.
+
+Se recopilan todos los registros que coinciden con la clave.
+
+5. Revisión de páginas de desbordamiento (overflow)
+
+Si la página de datos alcanzó su capacidad máxima, los registros adicionales se almacenan en páginas de desbordamiento.
+
+Se verifica si existe un enlace hacia una página overflow.
+
+Si existe, se revisan también esas páginas para buscar más coincidencias.
+
+6. Construcción del resultado
+
+Se combinan los registros obtenidos en la página principal y las páginas de desbordamiento.
+
+El algoritmo finaliza retornando todas las coincidencias encontradas.
 
 Pseudocódigo:
 
