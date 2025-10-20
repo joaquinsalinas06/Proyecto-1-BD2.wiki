@@ -1,8 +1,8 @@
-# 📊 Extendible Hashing
+#  Extendible Hashing
 
 Estructura de indexación dinámica basada en hashing que utiliza un directorio de punteros y un conjunto de buckets. Permite búsquedas exactas en tiempo O(1) mediante función hash, pero  limita a que las claves esten ordenadas de las claves.
 
-## 📌 Estructura General
+##  Estructura General
 
 **Componentes clave:**
 - **Directory**: Array de `2^d` punteros a buckets que crece dinamicamente
@@ -15,7 +15,7 @@ Estructura de indexación dinámica basada en hashing que utiliza un directorio 
 
 ---
 
-## ↘️ Algoritmo de Inserción
+##  Algoritmo de Inserción
 
 ---
 
@@ -57,7 +57,7 @@ Cuando se aplica este indice a un campo donde dicho valor se repita varias veces
 
 ---
 
-## 🔎 Algoritmo de Búsqueda
+##  Algoritmo de Búsqueda
 
 ---
 
@@ -80,7 +80,7 @@ Esta es la **ventaja fundamental** de Extendible Hashing: acceso directo en tiem
 
 ---
 
-## ➡️ Algoritmo de Búsqueda por Rango
+##  Algoritmo de Búsqueda por Rango
 
 ---
 
@@ -91,7 +91,7 @@ Esta es la **ventaja fundamental** de Extendible Hashing: acceso directo en tiem
 3. **Distribución aleatoria**: Los registros se distribuyen uniformemente sin preservar secuencialidad
 ---
 
-## 🗑️ Algoritmo de Eliminación
+##  Algoritmo de Eliminación
 
 ---
 Nuestra implementación utiliza el enfoque más directo de eliminación:
@@ -109,7 +109,7 @@ Nuestra implementación utiliza el enfoque más directo de eliminación:
 
 ---
 
-## ⌛️ Análisis de Complejidad
+##  Análisis de Complejidad
 
 ---
 
@@ -122,13 +122,13 @@ Nuestra implementación utiliza el enfoque más directo de eliminación:
 
 ### **Características de Rendimiento:**
 
-✅ **Ventajas clave:**
+ **Ventajas clave:**
 - **Búsqueda exacta rapida**: O(1) con **1 solo acceso a disco**
 - **Escalabilidad dinámica**: Directory crece incrementalmente sin reorganización global
 - **Splits locales**: Solo afectan un bucket, no toda la estructura
 - **Sin rebalanceo complejo**: A diferencia de B+ Tree, no hay rotaciones
 
-❌ **Desventajas críticas:**
+ **Desventajas críticas:**
 - **No existe busqueda por rangp**: Se tendria que realizar una busqueda lineal, que indirectamente seria lo mismo que no aplicar un indice a esta columna
 - **Alto uso de memoria**: Memoria crece exponencialmente (2^d punteros)
 - **Splits en cadena**: Un split puede desencadenar múltiples duplicaciones de directory
