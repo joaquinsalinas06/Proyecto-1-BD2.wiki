@@ -83,20 +83,15 @@ ConstruirIndice(registros):
 
 La inserción en ISAM permite agregar nuevos registros manteniendo el orden lógico del archivo sin necesidad de reorganizar las páginas existentes. Para conservar la eficiencia del índice, se emplea una política de manejo de desbordamiento mediante páginas encadenadas.
 
-Pasos principales:
-# Proceso de Búsqueda en Índices ISAM
-
-Este documento describe de forma clara y organizada las etapas del proceso de búsqueda en un sistema de indexación ISAM (Indexed Sequential Access Method).
-
 ---
 
-## 1. Inicio de la búsqueda
+### 1. Inicio de la búsqueda
 - Se toma la clave objetivo (*key*) que se desea localizar.
 - La búsqueda comienza desde el nodo **raíz** del árbol de índices.
 
 ---
 
-## 2. Navegación por el árbol de índices
+### 2. Navegación por el árbol de índices
 - Se compara la clave buscada con las claves almacenadas en el nodo actual.
 - Se utiliza **búsqueda binaria** para determinar qué puntero seguir hacia el nodo hijo correspondiente.
 - Este proceso se repite **nivel por nivel** hasta llegar a un **nodo hoja**.
@@ -104,27 +99,27 @@ Este documento describe de forma clara y organizada las etapas del proceso de b�
 
 ---
 
-## 3. Acceso a la página de datos
+### 3. Acceso a la página de datos
 - Cada nodo hoja contiene un **puntero** hacia una página de datos en el archivo.
 - Se accede a esta página para analizar los registros asociados al **rango de claves** que cubre dicho nodo.
 
 ---
 
-## 4. Búsqueda dentro de la página
+### 4. Búsqueda dentro de la página
 - Los registros en la página están **ordenados por clave**.
 - Se realiza una **búsqueda binaria** para localizar coincidencias exactas.
 - Se recopilan todos los registros que coincidan con la clave solicitada.
 
 ---
 
-## 5. Revisión de páginas de desbordamiento (*overflow*)
+### 5. Revisión de páginas de desbordamiento (*overflow*)
 - Si la página de datos alcanza su capacidad máxima, los registros adicionales se almacenan en **páginas de desbordamiento**.
 - Se verifica si existe un enlace hacia una página *overflow*.
 - En caso afirmativo, se recorren también estas páginas para buscar **más coincidencias**.
 
 ---
 
-## 6. Construcción del resultado
+### 6. Construcción del resultado
 - Se combinan los registros encontrados en la **página principal** y las **páginas de desbordamiento**.
 - El algoritmo finaliza retornando **todas las coincidencias** encontradas para la clave buscada.
 
