@@ -187,28 +187,28 @@ La búsqueda por rango permite recuperar todos los registros cuyas claves se enc
 ## 2.2.5 Algoritmo de Eliminación
 
 La eliminación consiste en localizar y remover todos los registros que coincidan con una clave dada, tanto en la página principal como en su cadena de overflow.
+### Pasos principales del proceso de eliminación
 
-Pseudocódigo:
+#### 1. Localización del nodo hoja
+- Se busca el nodo hoja correspondiente a la clave utilizando el índice.
+- Si no existe nodo asociado, el proceso termina porque no hay registros para eliminar.
 
-```
-ISAM_Delete(key):
-    leaf = find_leaf(key)
-    if leaf is NULL:
-        return False
+#### 2. Eliminación en la página principal
+- Se lee la página de datos apuntada por el nodo hoja.
+- Se filtran los registros, eliminando aquellos cuya clave coincida con la clave objetivo.
 
-    page = read_page(leaf.data_page_pointer)
-    page.records = [r for r in page.records if r.key != key]
+#### 3. Eliminación en páginas de desbordamiento
+- Si la página principal tiene overflow asociado:
+  - Se leen todas las páginas de overflow enlazadas.
+  - Se eliminan los registros con la clave objetivo.
+  - Se reconstruye la cadena de overflow con los registros restantes.
 
-    if page.overflow_pointer != -1:
-        overflow = read_overflow(page.overflow_pointer)
-        filtered = [r for r in overflow if r.key != key]
-        rebuild_overflow(filtered)
+#### 4. Actualización de metadatos
+- Se escribe nuevamente la página de datos.
+- Se actualiza el contador global de registros.
+- Se guardan los cambios en los metadatos del archivo ISAM.
 
-    write_page(page)
-    num_records--
-    save_metadata()
-    return True
-```
+
 
 ---
 
