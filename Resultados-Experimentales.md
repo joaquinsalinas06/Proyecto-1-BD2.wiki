@@ -168,9 +168,9 @@ La combinación de B+Tree con índice hash tiene un rendimiento aceptable. Las b
 
 Para este caso, notamos las búsquedas por rango sobre la clave primaria (PK Range) son notablemente más eficientes (26-602 ms) porque aprovechan el ordenamiento del ISAM. Además se puede apreciar que para la inserción y eliminación se mantienen buenos tiempos a pesar del tamaño del dataset, lo cual se puede considerar como una buena ventaja.
 
-<img width="1000" height="450" alt="tabla3" src="https://github.com/user-attachments/assets/03c36c2d-355f-4b32-9f71-89ea99c2042a" />
-
 #### Airbnb
+
+<img width="1000" height="450" alt="tabla3" src="https://github.com/user-attachments/assets/03c36c2d-355f-4b32-9f71-89ea99c2042a" />
 
 El R-Tree con sequential es aprovechable para las consultas espaciales. Las búsquedas por clave exacta son muy ineficientes independientemente del tamaño del dataset, pero las operaciones espaciales tienen un rendimiento excelente en general (para cualquier tamaño de data). Esta estructura es efectiva únicamente cuando nuestra prioridad son las consultas espaciales. 
 
@@ -227,5 +227,5 @@ En el caso de Airbnb podemos ver un comportamiento casi similar, donde Sequentia
 ##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/5f00d8b7-4041-4814-afbb-78738269c79b" />
 
-Nuevamente, Sequential tiene un comportamiento donde la cantidad de operaciónes de I/O son altas, donde ISAM y B+ Tree mantienen una cantidad de operaciones menor por su propia estructura. En genera y unido al otro caso de "Steam Games", podemos entender que B+ Tree genera un balance mucho más adecuado en cuanto a la cantidad de operaciones I/O que realizan los otros indices, en algunos casos en cuanto a su tiempo de ejecución podria ser muy similar a otros, o quizá ser un poco mas costoso por no poder interactuar directamente con los registros, pero este equilibro entre tiempo de ejecución y operaciones lleva a que este metodo sea uno muy eficiente, y el elegido en motores de bases de datos hoy en dia.
+Nuevamente, Sequential tiene un comportamiento donde la cantidad de operaciones de I/O son altas, donde ISAM y B+ Tree mantienen una cantidad de operaciones menor por su propia estructura. En general y unido al otro caso de "Steam Games", podemos entender que B+ Tree genera un balance mucho más adecuado en cuanto a la cantidad de operaciones I/O que realizan los otros índices, en algunos casos en cuanto a su tiempo de ejecución podría ser muy similar a otros, o quizá ser un poco mas costoso por no poder interactuar directamente con los registros, pero este equilibro entre tiempo de ejecución y operaciones lleva a que este método sea uno muy eficiente, y el elegido en motores de bases de datos hoy en día.
 
