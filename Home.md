@@ -1,11 +1,3 @@
-##  Información general
 
----
-
-En este proyecto, exploramos cómo organizar e indexar de manera eficiente grandes volúmenes de datos utilizando técnicas como Sequential File, ISAM, Extendible Hashing Tree, B+ Tree y R-Tree, y los integramos en un mini sistema de API y backend SQL usando Python.
-
-## Video de Demostración
-
-[Link a Google Drive](https://drive.google.com/drive/folders/1NnxcTO6Mvx6e5nB63PyoMW3wGYveKb3N?usp=sharing)
 
 
