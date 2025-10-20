@@ -213,6 +213,8 @@ En este caso, podemos observar como el caso de Sequential es inmensamente más g
 
 <img width="900" height="550" alt="io_total_all" src="https://github.com/user-attachments/assets/14da4690-abd5-4d32-ba11-9a2ee9d3d33b" />
 
+En el caso de Airbnb podemos ver un comportamiento casi similar, donde Sequential despunta por el uso de operaciones I/O. Esto se puede deber nuevamente a su costosa reconstrucción. Por otro lado, los indices B+ Tree e ISAM tienen cantidades de operaciones I/O aceptables, siendo asi que no accedes a los registros directamente, sino a referencias a dichos registros
+
 ##### Sequential + Hash
 <img width="900" height="550" alt="sequential_hash" src="https://github.com/user-attachments/assets/14158cba-7377-41e0-aa7e-ae57c6adb98b" />
 
@@ -224,4 +226,6 @@ En este caso, podemos observar como el caso de Sequential es inmensamente más g
 
 ##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/5f00d8b7-4041-4814-afbb-78738269c79b" />
+
+Nuevamente, Sequential tiene un comportamiento donde la cantidad de operaciónes de I/O son altas, donde ISAM y B+ Tree mantienen una cantidad de operaciones menor por su propia estructura. En genera y unido al otro caso de "Steam Games", podemos entender que B+ Tree genera un balance mucho más adecuado en cuanto a la cantidad de operaciones I/O que realizan los otros indices, en algunos casos en cuanto a su tiempo de ejecución podria ser muy similar a otros, o quizá ser un poco mas costoso por no poder interactuar directamente con los registros, pero este equilibro entre tiempo de ejecución y operaciones lleva a que este metodo sea uno muy eficiente, y el elegido en motores de bases de datos hoy en dia.
 
