@@ -198,17 +198,28 @@ En este caso, podemos ver como el numero de operaciones en disco es mucho más a
 
 ##### B+ Tree + RTree
 <img width="900" height="550" alt="bptree_rtree" src="https://github.com/user-attachments/assets/6828463e-084b-4093-981e-1b259d3259d7" />
+
+##### Consulta tipo "In"
 <img width="900" height="550" alt="comparativa_spatial_in" src="https://github.com/user-attachments/assets/bdca7aac-3bb4-4076-8848-352209322841" />
 
+Esta consulta tiene su espacio aparte, dado que trabajamos con RTree como un indice secundario, este guarda las referencias en el indice primario como las primary key, en este caso, con 
+
+##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/80d07d37-f2c2-4664-97e3-723f62ed4777" />
 
 #### Airbnb
 
 <img width="900" height="550" alt="io_total_all" src="https://github.com/user-attachments/assets/14da4690-abd5-4d32-ba11-9a2ee9d3d33b" />
 
-<img width="900" height="550" alt="bptree_hash" src="https://github.com/user-attachments/assets/4a5e250c-0746-4cd3-b00b-ddab5b18125e" />
-<img width="900" height="550" alt="isam_hash" src="https://github.com/user-attachments/assets/4309b74c-0638-41f7-9eeb-8e87a5eacfb0" />
+##### Sequential + Hash
 <img width="900" height="550" alt="sequential_hash" src="https://github.com/user-attachments/assets/14158cba-7377-41e0-aa7e-ae57c6adb98b" />
 
+##### ISAM + Hash
+<img width="900" height="550" alt="isam_hash" src="https://github.com/user-attachments/assets/4309b74c-0638-41f7-9eeb-8e87a5eacfb0" />
+
+##### B+ Tree + Hash
+<img width="900" height="550" alt="bptree_hash" src="https://github.com/user-attachments/assets/4a5e250c-0746-4cd3-b00b-ddab5b18125e" />
+
+##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/5f00d8b7-4041-4814-afbb-78738269c79b" />
 
