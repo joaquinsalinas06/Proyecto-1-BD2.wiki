@@ -83,86 +83,89 @@ ConstruirIndice(registros):
 
 La inserción en ISAM permite agregar nuevos registros manteniendo el orden lógico del archivo sin necesidad de reorganizar las páginas existentes. Para conservar la eficiencia del índice, se emplea una política de manejo de desbordamiento mediante páginas encadenadas.
 
----
+## Pasos principales del Proceso de Inserción en ISAM
 
-### 1. Inicio de la búsqueda
-- Se toma la clave objetivo (*key*) que se desea localizar.
-- La búsqueda comienza desde el nodo **raíz** del árbol de índices.
-
-
-
-### 2. Navegación por el árbol de índices
-- Se compara la clave buscada con las claves almacenadas en el nodo actual.
-- Se utiliza **búsqueda binaria** para determinar qué puntero seguir hacia el nodo hijo correspondiente.
-- Este proceso se repite **nivel por nivel** hasta llegar a un **nodo hoja**.
-- Si no existe una ruta válida en el índice, se concluye que **la clave no está registrada**.
-
-
-
-### 3. Acceso a la página de datos
-- Cada nodo hoja contiene un **puntero** hacia una página de datos en el archivo.
-- Se accede a esta página para analizar los registros asociados al **rango de claves** que cubre dicho nodo.
+El proceso de inserción en ISAM se realiza manteniendo la estructura del índice principal fija y gestionando los nuevos registros mediante páginas de desbordamiento (*overflow*). A continuación, se describen los pasos principales:
 
 ---
 
-### 4. Búsqueda dentro de la página
-- Los registros en la página están **ordenados por clave**.
-- Se realiza una **búsqueda binaria** para localizar coincidencias exactas.
-- Se recopilan todos los registros que coincidan con la clave solicitada.
-
-
-
-### 5. Revisión de páginas de desbordamiento (*overflow*)
-- Si la página de datos alcanza su capacidad máxima, los registros adicionales se almacenan en **páginas de desbordamiento**.
-- Se verifica si existe un enlace hacia una página *overflow*.
-- En caso afirmativo, se recorren también estas páginas para buscar **más coincidencias**.
-
-
-
-### 6. Construcción del resultado
-- Se combinan los registros encontrados en la **página principal** y las **páginas de desbordamiento**.
-- El algoritmo finaliza retornando **todas las coincidencias** encontradas para la clave buscada.
+### 1. Verificación de estructura inicial
+- Si el índice ISAM aún no ha sido construido, se crea a partir del primer registro.
+- Este proceso inicializa el árbol de índices y las páginas de datos.
 
 ---
 
+### 2. Localización del nodo hoja
+- Se inicia el recorrido desde el **nodo raíz**.
+- Mediante **búsqueda binaria** sobre las claves del índice, se sigue el puntero correspondiente hasta llegar a un **nodo hoja**.
+- Este nodo hoja contiene un puntero hacia la página de datos donde debería insertarse el nuevo registro.
 
+---
 
-Pseudocódigo:
+### 3. Inserción en la página de datos
+- Se lee la página de datos asociada al nodo hoja.
+- Si la página tiene espacio disponible (no supera el **factor de bloqueo**), se inserta el nuevo registro en orden.
+- Los registros de la página se reorganizan para mantener el orden por clave.
 
-```
-ISAM_Insert(key, record):
-    if not is_built:
-        build([record])
-        return True
+---
 
-    current = root_pointer
-    while current is not Leaf:
-        node = read_node(current)
-        index = binary_search(node.values, key)
-        current = node.pointers[index]
+### 4. Manejo de desbordamiento (*overflow*)
+- Si la página de datos está llena:
+  - El nuevo registro se inserta en una **página de desbordamiento**.
+  - Si no existe aún enlace a overflow, se crea un puntero desde la página principal hacia la primera página de desbordamiento.
+  - Si ya existe, se enlaza en la cadena de overflow correspondiente.
 
-    leaf = read_node(current)
-    page = read_page(leaf.data_page_pointer)
+---
 
-    if len(page.records) < BLOCK_FACTOR:
-        page.records.append(record)
-        page.records.sort()
-        write_page(page)
-    else:
-        overflow_pos = write_overflow(record)
-        if page.overflow_pointer == -1:
-            page.overflow_pointer = overflow_pos
-            write_page(page)
+### 5. Actualización de metadatos
+- Se incrementa el contador total de registros almacenados.
+- Se actualiza la información administrativa del archivo ISAM.
 
-    num_records++
-    save_metadata()
-```
 
 ---
 
 ## 2.2.3 Algoritmo de Búsqueda
 
 La búsqueda en ISAM se realiza mediante navegación jerárquica en el índice y búsqueda binaria en las páginas de datos. El algoritmo incluye la verificación de registros adicionales almacenados en páginas de desbordamiento.
+
+### 1. Inicio de la búsqueda
+- Se toma la clave objetivo (*key*) que se desea localizar.
+- La búsqueda comienza desde el nodo **raíz** del árbol de índices.
+
+---
+
+### 2. Navegación por el árbol de índices
+- Se compara la clave buscada con las claves almacenadas en el nodo actual.
+- Se utiliza **búsqueda binaria** para seleccionar el puntero al nodo hijo correspondiente.
+- Se repite el proceso hasta llegar a un **nodo hoja**.
+- Si no se encuentra una ruta válida, la clave **no está registrada**.
+
+---
+
+### 3. Acceso a la página de datos
+- Cada nodo hoja contiene un puntero hacia una **página de datos**.
+- Se accede a dicha página para ubicar el rango de posibles registros asociados a la clave.
+
+---
+
+### 4. Búsqueda dentro de la página
+- Los registros están ordenados por clave.
+- Se utiliza **búsqueda binaria** para localizar coincidencias exactas.
+- Se recopilan los registros que coincidan con la clave objetivo.
+
+---
+
+### 5. Revisión de páginas de desbordamiento (*overflow*)
+- Si la página principal está llena, registros adicionales se almacenan en **páginas de desbordamiento** enlazadas.
+- Se recorren estas páginas para completar la búsqueda de coincidencias.
+
+---
+
+### 6. Construcción del resultado
+- Se combinan resultados de la página principal y overflow.
+- El algoritmo retorna todas las coincidencias encontradas.
+
+---
 
 Pseudocódigo:
 
