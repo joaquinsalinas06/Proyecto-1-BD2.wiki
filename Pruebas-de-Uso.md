@@ -1,6 +1,6 @@
 
 ## Interfaz Gráfica
-La interfaz gráfica implementada permite ejecutar consultas SQL. Se pueden escribir consultas como "CREATE TABLE", "INSERT, DELETE, SELECT" y visualizar los resultados en tiempo real mediante una tabla responsive o un panel de con datos según el tipo de operación. También hay un historial con las consultas ejecutadas, se puede visualizar la estructura de las tablas disponibles y se brinda retroalimentación inmediata sobre el éxito o fallo de las operaciones.
+La interfaz gráfica implementada permite ejecutar consultas SQL. Se pueden escribir consultas como "CREATE TABLE", "INSERT, DELETE, SELECT" y visualizar los resultados en tiempo real mediante una tabla responsive o un panel con datos según el tipo de operación. También hay un historial con las consultas ejecutadas, se puede visualizar la estructura de las tablas disponibles y se brinda retroalimentación inmediata sobre el éxito o fallo de las operaciones.
 
 ### Funcionalidades del Frontend
 
