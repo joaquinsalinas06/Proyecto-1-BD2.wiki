@@ -1,7 +1,7 @@
 
-## 🧩 Interfaz Gráfica
+## Interfaz Gráfica
 
-### 💻 Funcionalidades del Frontend
+### Funcionalidades del Frontend
 
 - Creación de tablas desde archivo CSV
 - Selección de índices (primario y secundarios)
@@ -14,7 +14,7 @@
 
 ---
 
-## 🚀 Despliegue con Docker
+## Despliegue con Docker
 
 ```bash
 # Clonar el repositorio
@@ -26,8 +26,8 @@ docker-compose up --build
 ```
 
 **Acceso al sistema:**
-- 🖥️ **Frontend (UI)**: http://localhost:3000
-- 🔌 **API REST**: http://localhost:8000
-- 📖 **Documentación API**: http://localhost:8000/docs
+- **Frontend (UI)**: http://localhost:3000
+- **API REST**: http://localhost:8000
+- **Documentación API**: http://localhost:8000/docs
 
 ---
