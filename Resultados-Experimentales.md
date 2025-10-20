@@ -97,6 +97,7 @@
 | B+ Tree (Unclustered) | | | |
 | R-Tree | | | |
 
-## ❓ Análisis y Discusión
+## Análisis general
+<img width="1500" height="700" alt="tabla1" src="https://github.com/user-attachments/assets/36553989-7a25-4a51-b8c6-b980fe1b4eaa" />
 
 ---
