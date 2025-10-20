@@ -89,7 +89,7 @@ La inserción en ISAM permite agregar nuevos registros manteniendo el orden lóg
 - Se toma la clave objetivo (*key*) que se desea localizar.
 - La búsqueda comienza desde el nodo **raíz** del árbol de índices.
 
----
+
 
 ### 2. Navegación por el árbol de índices
 - Se compara la clave buscada con las claves almacenadas en el nodo actual.
@@ -97,7 +97,7 @@ La inserción en ISAM permite agregar nuevos registros manteniendo el orden lóg
 - Este proceso se repite **nivel por nivel** hasta llegar a un **nodo hoja**.
 - Si no existe una ruta válida en el índice, se concluye que **la clave no está registrada**.
 
----
+
 
 ### 3. Acceso a la página de datos
 - Cada nodo hoja contiene un **puntero** hacia una página de datos en el archivo.
@@ -110,14 +110,14 @@ La inserción en ISAM permite agregar nuevos registros manteniendo el orden lóg
 - Se realiza una **búsqueda binaria** para localizar coincidencias exactas.
 - Se recopilan todos los registros que coincidan con la clave solicitada.
 
----
+
 
 ### 5. Revisión de páginas de desbordamiento (*overflow*)
 - Si la página de datos alcanza su capacidad máxima, los registros adicionales se almacenan en **páginas de desbordamiento**.
 - Se verifica si existe un enlace hacia una página *overflow*.
 - En caso afirmativo, se recorren también estas páginas para buscar **más coincidencias**.
 
----
+
 
 ### 6. Construcción del resultado
 - Se combinan los registros encontrados en la **página principal** y las **páginas de desbordamiento**.
