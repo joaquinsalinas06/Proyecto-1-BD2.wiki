@@ -12,13 +12,6 @@
 - Búsquedas espaciales (IN, KNN)
 - Métricas de rendimiento en tiempo real
 
-
----
-
-## 🎥 Video de Demostración
-
-[Enlace al video explicativo](#)
-
 ---
 
 ## 🚀 Despliegue con Docker
