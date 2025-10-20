@@ -167,33 +167,20 @@ La búsqueda en ISAM se realiza mediante navegación jerárquica en el índice y
 ## 2.2.4 Algoritmo de Búsqueda por Rango
 
 La búsqueda por rango permite recuperar todos los registros cuyas claves se encuentren entre dos valores determinados. Este algoritmo aprovecha el ordenamiento secuencial de las páginas de datos enlazadas.
+### Pasos del algoritmo
 
-Pseudocódigo:
+#### 1. Localización del nodo hoja inicial
+- Se busca el nodo hoja correspondiente a la `begin_key` usando el índice.
+- Si no existe dicho nodo hoja, se devuelve una lista vacía.
 
-```
-ISAM_RangeSearch(begin_key, end_key):
-    results = []
-    leaf = find_leaf(begin_key)
+#### 2. Recorrido secuencial de páginas
+- Se leen los registros de la página de datos apuntada por el nodo hoja inicial.
+- Se recorren los registros **en orden**, comparando sus claves con el rango solicitado.
 
-    while leaf is not NULL:
-        page = read_page(leaf.data_page_pointer)
-
-        for record in page.records:
-            if begin_key <= record.key <= end_key:
-                results.append(record)
-            if record.key > end_key:
-                return results
-
-        if page.overflow_pointer != -1:
-            overflow_records = read_overflow(page.overflow_pointer)
-            for r in overflow_records:
-                if begin_key <= r.key <= end_key:
-                    results.append(r)
-
-        leaf = read_node(leaf.next_pointer)
-
-    return results
-```
+#### 3. Verificación de condición de rango
+- Cada registro se almacena si cumple:
+  ```text
+  begin_key ≤ record.key ≤ end_key
 
 ---
 
