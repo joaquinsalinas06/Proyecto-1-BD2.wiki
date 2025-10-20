@@ -2,13 +2,13 @@
 
 ---
 
-## Datasets Utilizado
+## Datasets Utilizados
 
-Se emplearon dos datasets de datos principales, estos fueron extraidos de Kaggle, y con motivos de tomar elementos que resulten interesantes de visualizar, se simplifico algunos campos 
+Se emplearon dos datasets de datos principales, estos fueron extraídos de Kaggle, y con el objetivo de incluir elementos interesantes para visualizar, se simplificaron algunos campos
 
-- **[US Airbnb](https://www.kaggle.com/datasets/kritikseth/us-airbnb-open-data)**: Dataset con coordenadas espaciales (latitud, longitud) y atributos categóricos como ciudad, tipo de habitación y precio, donde el indice de la vivenda fue utilizado como indice primario y las coordenadas utilizaban el RTree.
+- **[US Airbnb](https://www.kaggle.com/datasets/kritikseth/us-airbnb-open-data)**: Dataset con coordenadas espaciales (latitud, longitud) y atributos categóricos como ciudad, tipo de habitación y precio, donde el índice de la vivienda fue utilizado como índice primario y las coordenadas utilizaban el RTree.
 
-- **[Steam Games](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset)**: Dataset con distintos campos, donde el AppID funciona como clave primaria y el campo de Name como valor unico para el extendible Hashing
+- **[Steam Games](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset)**: Dataset con distintos campos, donde el AppID funciona como clave primaria y el campo Name como valor único para el Extendible Hashing
 
 Cada dataset fue evaluado con estructuras **Sequential File**, **ISAM**, **B+Tree**, y combinaciones con **R-Tree** o **Hash Index**.
 
@@ -168,9 +168,9 @@ La combinación de B+Tree con índice hash tiene un rendimiento aceptable. Las b
 
 Para este caso, notamos las búsquedas por rango sobre la clave primaria (PK Range) son notablemente más eficientes (26-602 ms) porque aprovechan el ordenamiento del ISAM. Además se puede apreciar que para la inserción y eliminación se mantienen buenos tiempos a pesar del tamaño del dataset, lo cual se puede considerar como una buena ventaja.
 
-#### Airbnb
-
 <img width="1000" height="450" alt="tabla3" src="https://github.com/user-attachments/assets/03c36c2d-355f-4b32-9f71-89ea99c2042a" />
+
+#### Airbnb
 
 El R-Tree con sequential es aprovechable para las consultas espaciales. Las búsquedas por clave exacta son muy ineficientes independientemente del tamaño del dataset, pero las operaciones espaciales tienen un rendimiento excelente en general (para cualquier tamaño de data). Esta estructura es efectiva únicamente cuando nuestra prioridad son las consultas espaciales. 
 
@@ -202,18 +202,18 @@ En este caso, podemos ver como el numero de operaciones en disco es mucho más a
 ##### Consulta tipo "In"
 <img width="900" height="550" alt="comparativa_spatial_in" src="https://github.com/user-attachments/assets/bdca7aac-3bb4-4076-8848-352209322841" />
 
-Esta consulta tiene su espacio aparte, dado que trabajamos con RTree como un indice secundario, este guarda las referencias en el indice primario como las primary key, en este caso, dependiendo del comportamiento de los datos, es que el valor del radio influye en cuantos trae de vuelta. Dentro de este contexto, el radio representa la distancia de un punto y cuantos Airbnb's puede encontrar en dicha zona. En ciertas zonas centricas o ciudades, es evidente que la cantidad de puntos recuperados es muy grande, por lo que se requieren realizar muchas consultas en el indice primario, y buscamos que sea el más eficiente posible.
+Esta consulta tiene su espacio aparte, dado que trabajamos con RTree como un indice secundario, este guarda las referencias en el indice primario como las primary key, en este caso, dependiendo del comportamiento de los datos, el valor del radio influye en cuántos registros devuelve. Dentro de este contexto, el radio representa la distancia de un punto y cuantos Airbnb's puede encontrar en dicha zona. En ciertas zonas centricas o ciudades, es evidente que la cantidad de puntos recuperados es muy grande, por lo que se requieren realizar muchas consultas en el indice primario, y buscamos que sea el más eficiente posible.
 
 ##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/80d07d37-f2c2-4664-97e3-723f62ed4777" />
 
-En este caso, podemos observar como el caso de Sequential es inmensamente más grande que ISAM o B+ Tree, esto es evidente, dado que en insersiones o eliminaciones dependemos de hacer reconstructs, dependemos mucho de realizar escrituras de vuelta, por lo que Sequential a pesar de poder presentar alguna ventaja en cuanto otros tipos de indexación, su mantenibilidad resulta altamente costosa, lo cual resulta inutil en casos reales. Por otro lado ISAM y B+ Tree tienen un comportamiento similar, lo cual es logico dado a la idea de guardar referencias e ir distribuyendose en forma de llaves, no tentiendo una interaccion directa. 
+EEn este caso, podemos observar que el caso de Sequential es inmensamente más costoso que ISAM o B+ Tree. Esto es evidente, dado que en inserciones o eliminaciones depende de realizar reconstrucciones, dependemos mucho de realizar escrituras de vuelta, por lo que Sequential a pesar de poder presentar alguna ventaja en cuanto otros tipos de indexación, su mantenibilidad resulta altamente costosa, lo cual resulta inutil en casos reales. Por otro lado ISAM y B+ Tree tienen un comportamiento similar, lo cual es logico dado a la idea de guardar referencias e ir distribuyendose en forma de llaves, no tentiendo una interaccion directa. 
 
 #### Airbnb
 
 <img width="900" height="550" alt="io_total_all" src="https://github.com/user-attachments/assets/14da4690-abd5-4d32-ba11-9a2ee9d3d33b" />
 
-En el caso de Airbnb podemos ver un comportamiento casi similar, donde Sequential despunta por el uso de operaciones I/O. Esto se puede deber nuevamente a su costosa reconstrucción. Por otro lado, los indices B+ Tree e ISAM tienen cantidades de operaciones I/O aceptables, siendo asi que no accedes a los registros directamente, sino a referencias a dichos registros
+En el caso de Airbnb podemos ver un comportamiento casi similar, donde Sequential despunta por el uso de operaciones I/O. Esto se puede deber nuevamente a su costosa reconstrucción. Por otro lado, los indices B+ Tree e ISAM tienen cantidades de operaciones I/O aceptables, siendo así que no se accede a los registros directamente, sino a referencias de estos
 
 ##### Sequential + Hash
 <img width="900" height="550" alt="sequential_hash" src="https://github.com/user-attachments/assets/14158cba-7377-41e0-aa7e-ae57c6adb98b" />
@@ -227,5 +227,5 @@ En el caso de Airbnb podemos ver un comportamiento casi similar, donde Sequentia
 ##### Crecimiento de operaciones I/O
 <img width="900" height="550" alt="io_tendencia_log" src="https://github.com/user-attachments/assets/5f00d8b7-4041-4814-afbb-78738269c79b" />
 
-Nuevamente, Sequential tiene un comportamiento donde la cantidad de operaciones de I/O son altas, donde ISAM y B+ Tree mantienen una cantidad de operaciones menor por su propia estructura. En general y unido al otro caso de "Steam Games", podemos entender que B+ Tree genera un balance mucho más adecuado en cuanto a la cantidad de operaciones I/O que realizan los otros índices, en algunos casos en cuanto a su tiempo de ejecución podría ser muy similar a otros, o quizá ser un poco mas costoso por no poder interactuar directamente con los registros, pero este equilibro entre tiempo de ejecución y operaciones lleva a que este método sea uno muy eficiente, y el elegido en motores de bases de datos hoy en día.
+Nuevamente, Sequential tiene un comportamiento donde la cantidad de operaciónes de I/O son altas, donde ISAM y B+ Tree mantienen una cantidad de operaciones menor por su propia estructura. En general, y junto al otro caso de "Steam Games", podemos entender que B+ Tree genera un balance mucho más adecuado en cuanto a la cantidad de operaciones I/O que realizan los otros indices, en algunos casos en cuanto a su tiempo de ejecución podría ser muy similar a otros, o quizá un poco más costoso por no poder interactuar directamente con los registros, pero este equilibro entre tiempo de ejecución y operaciones lleva a que este metodo sea uno muy eficiente, y el elegido en motores de bases de datos hoy en dia.
 
